@@ -1,0 +1,63 @@
+:root {
+  --bg: #eef3f4; --surface: #ffffff; --ink: #11262d; --muted: #5a6f76; --line: #d5e0e3;
+  --accent: #0d6b78; --accent-ink: #ffffff;
+  --low: #b45309; --ok: #17724f; --high: #b4233f;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1a1e; --surface: #15262b; --ink: #e6f0f2; --muted: #93aab1; --line: #264047;
+    --accent: #4fc0cf; --accent-ink: #072228;
+    --low: #f0a24a; --ok: #5fd1a0; --high: #ff7b92;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.5 "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+h1, h2, h3 { margin: 0; line-height: 1.2; }
+h2 { font-size: 1.15rem; } h3 { font-size: 1rem; }
+.brand { font-family: Georgia, "Iowan Old Style", serif; font-size: 1.7rem; letter-spacing: -0.01em; color: var(--accent); }
+
+.topbar { display: flex; justify-content: space-between; align-items: center; padding: 14px 24px;
+  background: var(--surface); border-bottom: 1px solid var(--line); }
+.topbar span { margin-right: 12px; color: var(--muted); }
+.layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px; max-width: 1080px; margin: 24px auto; padding: 0 16px; }
+.col { display: flex; flex-direction: column; gap: 16px; }
+@media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: .9rem; color: var(--muted); }
+input, select { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 9px 10px; min-width: 0; }
+input:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 520px) { .row { grid-template-columns: 1fr; } }
+.datepick { flex-direction: row; align-items: center; gap: 10px; }
+
+button { font: inherit; cursor: pointer; border-radius: 6px; }
+.primary { background: var(--accent); color: var(--accent-ink); border: 0; padding: 10px 16px; font-weight: 600; }
+.secondary { background: transparent; color: var(--ink); border: 1px solid var(--line); padding: 10px 16px; }
+.link { background: none; border: 0; color: var(--accent); padding: 4px 6px; text-decoration: underline; }
+.link.danger { color: var(--high); }
+button:disabled { opacity: .6; cursor: progress; }
+.actions { display: flex; gap: 8px; }
+
+.error { margin: 0; padding: 9px 12px; border-left: 4px solid var(--high); background: color-mix(in srgb, var(--high) 12%, transparent); border-radius: 4px; }
+.empty { margin: 0; color: var(--muted); }
+
+.readings { list-style: none; margin: 0; padding: 0; }
+.readings li { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.readings li:first-child { border-top: 0; }
+.value { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.value small { font-size: .75rem; font-weight: 400; color: var(--muted); }
+.low { color: var(--low); } .ok { color: var(--ok); } .high { color: var(--high); }
+
+.report .range { margin: -6px 0 0; color: var(--muted); font-size: .9rem; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0; }
+.stats dt { font-size: .8rem; color: var(--muted); }
+.stats dd { margin: 0; font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.mini { list-style: none; margin: 0; padding: 8px 0 0; border-top: 1px solid var(--line); }
+.mini li { display: flex; justify-content: space-between; padding: 3px 0; }
+
+.auth { max-width: 380px; margin: 8vh auto; padding: 0 16px; display: flex; flex-direction: column; gap: 10px; }
+.auth .brand { font-size: 2.6rem; }
+.tagline { margin: 0 0 8px; color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) { button { transition: opacity .15s; } }
