@@ -1,9 +1,9 @@
-const express = require('express');
-const bcrypt = require('bcryptjs');
-const jwt = require('jsonwebtoken');
-const db = require('../db');
-const auth = require('../middleware/auth');
-const { validateRegistration } = require('../utils/validation');
+import express from 'express';
+import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
+import db from '../db.js';
+import auth from '../middleware/auth.js';
+import { validateRegistration } from '../utils/validation.js';
 
 const router = express.Router();
 
@@ -43,4 +43,4 @@ router.get('/me', auth, async (req, res) => {
   res.json({ user: rows[0] });
 });
 
-module.exports = router;
+export default router;

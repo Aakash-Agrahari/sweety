@@ -1,9 +1,9 @@
-const express = require('express');
-const db = require('../db');
-const auth = require('../middleware/auth');
-const { todayStr, isValidDate, reportRange } = require('../utils/dates');
-const { summarize } = require('../utils/stats');
-const { SLOTS } = require('../utils/validation');
+import express from 'express';
+import db from '../db.js';
+import auth from '../middleware/auth.js';
+import { todayStr, isValidDate, reportRange } from '../utils/dates.js';
+import { summarize } from '../utils/stats.js';
+import { SLOTS } from '../utils/validation.js';
 
 const router = express.Router();
 router.use(auth);
@@ -31,4 +31,4 @@ router.get('/:type', async (req, res) => {
   res.json(body);
 });
 
-module.exports = router;
+export default router;

@@ -26,4 +26,4 @@ function reportRange(type, date) {
   throw new Error(`Unknown report type: ${type}`);
 }
 
-module.exports = { todayStr, isValidDate, reportRange };
+export { todayStr, isValidDate, reportRange };

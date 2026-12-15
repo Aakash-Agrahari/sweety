@@ -1,7 +1,7 @@
-const jwt = require('jsonwebtoken');
+import jwt from 'jsonwebtoken';
 
 // Reads "Authorization: Bearer <token>" and sets req.userId. Every reading/report query filters by it.
-module.exports = function auth(req, res, next) {
+export default function auth(req, res, next) {
   const header = req.headers.authorization || '';
   const token = header.startsWith('Bearer ') ? header.slice(7) : null;
   if (!token) return res.status(401).json({ error: 'Please log in to continue.' });

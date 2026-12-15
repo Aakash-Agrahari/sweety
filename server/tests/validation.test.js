@@ -1,6 +1,6 @@
-const test = require('node:test');
-const assert = require('node:assert/strict');
-const { validateReading, validateRegistration, duplicateMessage, maxPerDayMessage } = require('../src/utils/validation');
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { validateReading, validateRegistration, duplicateMessage, maxPerDayMessage } from '../src/utils/validation.js';
 
 const TODAY = '2026-10-15';
 const ok = { date: '2026-10-15', slot: 'morning', value: 110 };

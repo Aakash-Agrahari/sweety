@@ -13,7 +13,7 @@ previous-month reports.
 - Bonus included: pagination on `GET /api/readings`, `docker-compose.yml` for PostgreSQL, React Testing Library tests for the reading form.
 
 ## Requirements
-Node.js 20+ and PostgreSQL 14+ (or Docker).
+Node.js 20+ and PostgreSQL 14+ (or Docker). The whole project uses ES modules (`import`/`export`), with no CommonJS.
 
 ## Setup
 

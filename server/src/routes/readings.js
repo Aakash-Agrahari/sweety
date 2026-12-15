@@ -1,8 +1,8 @@
-const express = require('express');
-const db = require('../db');
-const auth = require('../middleware/auth');
-const { todayStr, isValidDate } = require('../utils/dates');
-const { SLOTS, MAX_PER_DAY, duplicateMessage, maxPerDayMessage, validateReading } = require('../utils/validation');
+import express from 'express';
+import db from '../db.js';
+import auth from '../middleware/auth.js';
+import { todayStr, isValidDate } from '../utils/dates.js';
+import { SLOTS, MAX_PER_DAY, duplicateMessage, maxPerDayMessage, validateReading } from '../utils/validation.js';
 
 const router = express.Router();
 router.use(auth);
@@ -96,4 +96,4 @@ router.delete('/:id', async (req, res) => {
   res.status(204).end();
 });
 
-module.exports = router;
+export default router;

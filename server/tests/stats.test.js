@@ -1,6 +1,6 @@
-const test = require('node:test');
-const assert = require('node:assert/strict');
-const { summarize } = require('../src/utils/stats');
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { summarize } from '../src/utils/stats.js';
 
 test('summarize returns highest, lowest, count and average rounded to 1 decimal', () => {
   assert.deepEqual(summarize([100, 150, 125]), { count: 3, highest: 150, lowest: 100, average: 125 });

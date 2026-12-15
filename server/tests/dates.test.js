@@ -1,6 +1,6 @@
-const test = require('node:test');
-const assert = require('node:assert/strict');
-const { reportRange, isValidDate, todayStr } = require('../src/utils/dates');
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { reportRange, isValidDate, todayStr } from '../src/utils/dates.js';
 
 test('daily range is the selected date only', () => {
   assert.deepEqual(reportRange('daily', '2026-10-15'), { from: '2026-10-15', to: '2026-10-15' });

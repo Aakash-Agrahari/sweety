@@ -10,4 +10,4 @@ function summarize(values) {
   };
 }
 
-module.exports = { summarize };
+export { summarize };

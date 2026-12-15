@@ -1,4 +1,4 @@
-const { isValidDate, todayStr } = require('./dates');
+import { isValidDate, todayStr } from './dates.js';
 
 const SLOTS = {
   morning: 'Morning (fasting)',
@@ -43,4 +43,4 @@ function validateRegistration({ name, email, password } = {}) {
   return errors;
 }
 
-module.exports = { SLOTS, SLOT_KEYS, MAX_PER_DAY, duplicateMessage, maxPerDayMessage, validateReading, validateRegistration };
+export { SLOTS, SLOT_KEYS, MAX_PER_DAY, duplicateMessage, maxPerDayMessage, validateReading, validateRegistration };

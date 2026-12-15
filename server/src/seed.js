@@ -1,11 +1,11 @@
-const bcrypt = require('bcryptjs');
-const db = require('./db');
-const { todayStr } = require('./utils/dates');
+import bcrypt from 'bcryptjs';
+import db from './db.js';
+import { todayStr } from './utils/dates.js';
 
 const SLOTS = ['morning', 'after_breakfast', 'after_lunch', 'after_dinner'];
 const BASE = [105, 150, 135, 140];
 
-(async () => {
+try {
   const hash = await bcrypt.hash('Demo@1234', 10);
   await db.query(
     `INSERT INTO users (name, email, password_hash) VALUES ('Demo Patient', 'demo@sweety.app', $1)
@@ -28,5 +28,9 @@ const BASE = [105, 150, 135, 140];
     }
   }
   console.log(`Seeded demo user (demo@sweety.app / Demo@1234) with ${count} new readings.`);
+} catch (e) {
+  console.error(e);
+  process.exitCode = 1;
+} finally {
   await db.pool.end();
-})().catch((e) => { console.error(e); process.exit(1); });
+}
