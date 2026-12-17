@@ -4,7 +4,7 @@ A small web app where a person with diabetes records up to 4 blood glucose readi
 (Morning fasting, After breakfast, After lunch, After dinner) and views daily, month-to-date and
 previous-month reports.
 
-**Stack:** Node.js + Express API · PostgreSQL (`pg`, plain SQL) · React (Vite) · JWT auth · bcrypt hashing
+**Stack:** Node.js + Express API · PostgreSQL (`pg`, plain SQL) (Docker) · React (Vite) · JWT auth · bcrypt hashing 
 
 ## Features
 - Sign up / log in. Passwords are hashed with bcrypt (`bcryptjs`); every query is filtered by the logged-in user.
@@ -36,7 +36,7 @@ npm run migrate                 # creates the users and readings tables (safe to
 npm run seed                    # demo user + ~45 days of sample readings (safe to re-run)
 ```
 
-Demo login: **demo@sweety.app** / **Demo@1234**
+**Demo login (Use this login to see the already preset data i.e a demo user with sample reading)**: **demo@sweety.app** | **Demo@1234**
 
 ## Run
 
@@ -52,35 +52,9 @@ cd server && npm test           # unit tests: validation rules, date ranges, sta
 cd client && npm test           # React Testing Library tests for the reading form
 ```
 
-## API
-
-All routes except register/login need `Authorization: Bearer <token>`. Errors look like `{ "error": "message" }`.
-
-| Method | Route | Purpose |
-|---|---|---|
-| POST | `/api/auth/register` | `{name, email, password}` → `{token, user}` |
-| POST | `/api/auth/login` | `{email, password}` → `{token, user}` |
-| GET | `/api/readings?date=&page=1&limit=20` | Own readings, newest first (all query params optional) |
-| POST | `/api/readings` | `{date, slot, value}`; slot is `morning`, `after_breakfast`, `after_lunch` or `after_dinner` |
-| PUT | `/api/readings/:id` | Edit a reading (same rules apply) |
-| DELETE | `/api/readings/:id` | Delete a reading |
-| GET | `/api/reports/daily?date=` | Stats + list of readings for that date |
-| GET | `/api/reports/month-to-date?date=` | 1st of the month → selected date |
-| GET | `/api/reports/monthly?date=` | Whole previous month of the selected date |
-
-Status codes: 400 invalid input, 401 not logged in / bad credentials, 404 not found, 409 conflict (duplicate slot, 4 per day, email in use).
-
-## Project layout
-```
-server/src/   app.js, index.js, db.js, schema.sql, migrate.js, seed.js
-              routes/ (auth, readings, reports)  middleware/auth.js
-              utils/  (validation.js, dates.js, stats.js – pure functions, unit tested)
-server/tests/ unit tests
-client/src/   App.jsx, api.js, constants.js, components/ (AuthPage, Dashboard, ReadingForm, ReadingList, Reports)
-```
-
 ## Demo
-_Add your screenshots / 2–3 minute screen recording here (e.g. `docs/demo.mp4`)._
+Loom video link: https://www.loom.com/share/93fa2faa18124dab9aa9fc086d5c7078
+
 
 ## Notes
 
